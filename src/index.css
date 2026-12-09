@@ -120,6 +120,13 @@
   --f-text: #F5F2EB; --f-muted: #C0C5D4; --f-label: #CABAF5; --f-cta: #CABAF5;
   --f-sheet-back: #323A55; --f-sheet-front: #434B68; --f-mat: #2E3550;
 }
+.folder-tint-navy {
+  --f-shade: rgba(4, 10, 26, 0.42);
+  --f-back: #0F2247; --f-front: #142B57; --f-edge: #2A3F66; --f-shadow: rgba(4, 10, 26, 0.6);
+  --f-text: #F5F7FB; --f-muted: #B6C2D6; --f-label: #8FB0FF; --f-cta: #8FB0FF;
+  --f-sheet-back: #1B3366; --f-sheet-front: #24407A; --f-mat: #13284F;
+}
+
 .folder-tint-porcelain {
   --f-shade: rgba(44, 56, 70, 0.15);
   --f-back: #DCE2E7; --f-front: #EBEEF1; --f-edge: #C6CFD7; --f-shadow: rgba(44, 56, 70, 0.4);

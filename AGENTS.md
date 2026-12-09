@@ -128,18 +128,19 @@ Portfolio content lives in `src/data/`. To update project info, experience, or b
 
 ## Projects
 
-This is a **UX portfolio** with six case studies (`src/data/projects.ts`, routes `#/project/<id>`). **Backwater Journal is the flagship**: a released iOS product designed and built end to end. Clearly distinguish released products, concept work and academic work, using each project's own information.
+This is a **UX portfolio** with seven case studies (`src/data/projects.ts`, routes `#/project/<id>`). **Backwater Journal is the flagship**: a released iOS product designed and built end to end. Clearly distinguish released products, concept work and academic work, using each project's own information.
 
 | Project               | Type and assets                                                                          |
 |-----------------------|-----------------------------------------------------------------------------------------|
 | Backwater Journal     | Released iOS app (product strategy, UX/UI, development, release). Assets in `public/projects/backwater-journal/`. Green identity (Forest `#20382F`) |
+| Bayvelto              | `UX Projects/Bayvelto/` — independent automotive shop-operations SaaS concept (V1.1). Second in the Work gallery, after Backwater. Captures, brand board, walkthrough and the standalone demo come from `scripts/bayvelto-case-study-assets.py` into `public/projects/bayvelto/`. The demo (`demo/index.html`, copied with one patch that turns its storage-unavailable notice into an in-flow banner; text and logic unchanged) is embedded on request in an iframe sandboxed without `allow-same-origin`, so it can't touch the portfolio's storage; its own tab uses `bayvelto.*` keys. Fictional data and simulated payments; no interviews or participant testing: never claim either. Public AI wording is fixed: see the case study's opening note and credit |
 | AIC Museum Experience | Academic group project, UXD 260 Research & Evaluation, DePaul University. Assets in `public/projects/aic-museum-experience/` |
 | Porchlight            | `UX Projects/Porchlight/` — rental discovery redesign of Arcadian Homes; case study PDF, wireframe board, screenshots |
 | Afterglow Cinema      | `UX Projects/Afterglow Cinema/` — midnight/lavender cinema app; screenshots and motion demo captured from it. The case study PDF still shows the old charcoal/amber theme, so its download link is removed until it is regenerated. Film artwork is unlicensed: see its `docs/ASSET-SOURCES.md` before publishing |
 | Wovenward             | `UX Projects/Wovenward/` — responsive clothing shop (replaces The Sustained Company); case study PDF, supplied wireframe board (kept unchanged) and corrected wireframes from `scripts/wovenward-wireframes.py`. Old `/project/sustained-company` redirects to `/project/wovenward` |
 | Typography Systems    | Editorial design and typography studies (two books). Assets from `scripts/typography-systems-assets.py` |
 
-Porchlight and Wovenward are untested with users: never invent participants, findings or metrics for them. Never invent clients, testimonials, credentials or business results anywhere.
+Porchlight, Wovenward and Bayvelto are untested with users: never invent participants, findings or metrics for them. Never invent clients, testimonials, credentials or business results anywhere.
 
 Project thumbnails are copied to `public/projects/` and referenced in `src/data/projects.ts`.
 
@@ -164,7 +165,7 @@ Project thumbnails are copied to `public/projects/` and referenced in `src/data/
 
 **Current limitation.** The site uses `HashRouter`, so every page is a fragment of one document: `/Portfolio/#/about`, `/Portfolio/#/project/backwater-journal`, and so on. Search engines ignore the part after `#`, which means:
 
-- Only the homepage URL (`https://adumitru195.github.io/Portfolio/`) is indexable. The About page and the six case studies cannot rank or appear as separate search results.
+- Only the homepage URL (`https://adumitru195.github.io/Portfolio/`) is indexable. The About page and the seven case studies cannot rank or appear as separate search results.
 - Every route shares the same `<title>`, meta description and Open Graph tags from `index.html` when crawled or shared. Titles set by pages at runtime (`document.title`) aren't seen by most crawlers or link-preview bots, so a shared case-study link previews as the homepage.
 - A sitemap can't usefully list the case studies, and `robots.txt` would have to live in the root `adumitru195.github.io` repository, not this one.
 
@@ -175,6 +176,8 @@ Project thumbnails are copied to `public/projects/` and referenced in `src/data/
 1. **Pre-rendered static pages.** Switch to `BrowserRouter` with `basename="/Portfolio"` and generate a real HTML file per route at build time (for example with a Vite prerender/SSG step), each with its own title, description, canonical URL and Open Graph image. Add a `404.html` fallback for anything not pre-rendered.
 2. **Lightweight share pages.** Keep the hash routes, and add static HTML stubs (e.g. `/Portfolio/work/backwater-journal/`) that carry the correct metadata for search engines and link previews, then forward visitors to the matching hash route.
 3. **Hosting with rewrites.** Move to a host that supports history-API fallbacks, then use `BrowserRouter` with per-route metadata.
+
+Status (8 Dec 2026): still unchanged, and deliberately left so when Bayvelto was added. Like the other case studies, a shared `#/project/bayvelto` link previews with the homepage title, description and `og-image.png`. Treat this as one portfolio-wide future improvement, not a per-project fix.
 
 Whichever is chosen must keep existing `#/project/<id>` links working (redirect them), keep ScrollManager's scroll restoration, and give each case study its own preview image.
 

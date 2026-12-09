@@ -254,3 +254,53 @@ export const PresentationThemeContext = createContext<PresentationTheme>(porchli
 export function usePresentationTheme() {
   return useContext(PresentationThemeContext)
 }
+
+const bayLightVars =
+  '[--pres-muted:#5B6576] [--pres-eyebrow:#1D4FD8] [--pres-border:#D5DCE7] [--pres-accent:#1D4FD8]'
+
+// Bayvelto: cool paper and its deeper band for most sections, midnight navy
+// (the product's dark theme and brand ground) as the accent band. Electric
+// blue fills buttons and badges; small accent text uses the deeper blue.
+export const bayveltoTheme: PresentationTheme = {
+  tones: {
+    base: `bg-bay-paper text-bay-navy ${bayLightVars}`,
+    alt: `bg-bay-band text-bay-navy ${bayLightVars}`,
+    accent:
+      'bg-bay-navy text-bay-paper [--pres-muted:#B6C2D6] [--pres-eyebrow:#8FB0FF] [--pres-border:#2A3F66] [--pres-accent:#8FB0FF]',
+  },
+  title: 'font-bay-display text-6xl font-semibold leading-[0.95] tracking-[-0.04em] md:text-8xl lg:text-9xl',
+  subtitle: 'font-bay-display text-xl font-medium leading-snug text-bay-blue-text md:text-2xl',
+  focusRing: 'focus-visible:ring-bay-blue focus-visible:ring-offset-bay-paper',
+  buttonPrimary:
+    'bg-bay-blue text-white hover:bg-bay-blue-hover motion-safe:hover:-translate-y-0.5 focus-visible:ring-bay-blue-light focus-visible:ring-offset-bay-navy',
+  buttonSecondary:
+    'border border-bay-on-navy/60 text-bay-paper hover:bg-white/10 motion-safe:hover:-translate-y-0.5 focus-visible:ring-bay-blue-light focus-visible:ring-offset-bay-navy',
+  heading: 'font-bay-display font-semibold leading-[1.08] tracking-[-0.025em]',
+  number: 'font-bay-display font-semibold',
+  screenFrame: 'border-bay-line bg-bay-navy shadow-[0_28px_60px_-34px_rgba(11,27,59,0.55)]',
+  chromeBar: 'border-bay-line bg-bay-surface',
+  chromeDot: 'bg-bay-line',
+  phoneFrame: 'bg-bay-navy shadow-[0_28px_50px_-28px_rgba(11,27,59,0.6)]',
+  labelBefore: 'border border-bay-control bg-white text-bay-navy',
+  labelAfter: 'bg-bay-blue text-white',
+  video: {
+    surface: 'bg-bay-navy',
+    badge: 'bg-bay-blue text-white shadow-[0_12px_30px_-10px_rgba(11,27,59,0.6)]',
+    control: 'rounded-[10px] border-bay-control hover:border-bay-blue-text hover:text-bay-blue-text',
+  },
+  showcase: {
+    desktopFrame: 'bg-white shadow-[0_30px_70px_-30px_rgba(11,27,59,0.5)]',
+    bar: 'bg-bay-band',
+    dot: 'bg-bay-line',
+    pill: 'bg-white',
+    phone: 'bg-bay-navy shadow-[0_30px_60px_-24px_rgba(11,27,59,0.6)]',
+    colors: {
+      frame: '#FFFFFF',
+      bar: '#EAEEF5',
+      barDot: '#D5DCE7',
+      urlPill: '#FFFFFF',
+      phone: '#0B1B3B',
+      shadow: 'rgb(11, 27, 59)',
+    },
+  },
+}

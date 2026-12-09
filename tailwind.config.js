@@ -15,6 +15,9 @@ export default {
         // Wovenward case study only: the product's own typefaces.
         'wove-display': ['"Newsreader Variable"', '"Iowan Old Style"', 'Georgia', 'serif'],
         'wove-body': ['"Manrope Variable"', '"Segoe UI"', 'system-ui', 'sans-serif'],
+        // Bayvelto case study only: the brand's display and interface typefaces.
+        'bay-display': ['"Sora Variable"', 'system-ui', 'sans-serif'],
+        'bay-body': ['"Inter Variable"', 'system-ui', 'sans-serif'],
         // Typography Systems case study only: a Didone display face, echoing the
         // Didot and Bodoni titles in ONE-X, with a restrained sans for support.
         'type-display': ['"Bodoni Moda Variable"', 'Didot', '"Bodoni 72"', 'Georgia', 'serif'],
@@ -57,6 +60,28 @@ export default {
           paper: '#F5F2EB',
           'paper-muted': '#545A72',
           flag: '#5B45A8',
+        },
+        // Bayvelto case study only: the V1.1 brand palette (midnight navy,
+        // electric blue, cool slate, soft silver) plus page tints. blue-text is
+        // for small accent text on light surfaces (6.2:1 or better); electric
+        // blue carries only white bold text (4.88:1) and decoration.
+        bay: {
+          paper: '#F5F7FB',
+          band: '#EAEEF5',
+          surface: '#FFFFFF',
+          navy: '#0B1B3B',
+          'navy-raised': '#13284F',
+          'navy-line': '#2A3F66',
+          blue: '#2563FF',
+          'blue-hover': '#1D4FD8',
+          'blue-text': '#1D4FD8',
+          'blue-light': '#8FB0FF',
+          slate: '#475569',
+          muted: '#5B6576',
+          silver: '#E5E7EB',
+          'on-navy': '#B6C2D6',
+          line: '#D5DCE7',
+          control: '#8A96AB',
         },
         // Wovenward case study only: tokens from the product's tokens.css.
         wove: {

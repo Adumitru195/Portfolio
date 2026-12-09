@@ -1,7 +1,7 @@
 // Homepage folder cards: the short card copy and the folder tint for each
 // project. Titles, routes, roles, covers and alt text come from projects.ts.
 
-export type FolderTint = 'sage' | 'stone' | 'cream' | 'midnight' | 'porcelain' | 'paper'
+export type FolderTint = 'sage' | 'stone' | 'cream' | 'midnight' | 'navy' | 'porcelain' | 'paper'
 
 /** What kind of work a project is, as its own case study states it. */
 export type WorkKind = 'Released product' | 'Personal concept' | 'Academic project'
@@ -29,6 +29,12 @@ export const workFolders: Record<string, WorkFolder> = {
       src: '/Portfolio/projects/backwater-journal/backwater-folder-cover.jpg',
       alt: 'Backwater Journal title beside the current Dock screen, showing fishing conditions, and the Explore map screen.',
     },
+  },
+  bayvelto: {
+    kind: 'Personal concept',
+    label: 'Automotive SaaS · Product + UX/UI',
+    summary: 'A working shop-operations prototype connecting scheduling, vehicle intake, work orders and invoicing.',
+    tint: 'navy',
   },
   'aic-museum-experience': {
     kind: 'Academic project',
@@ -75,6 +81,7 @@ export const folderSheetColors: Record<FolderTint, { back: string; front: string
   stone: { back: '#F1E6DF', front: '#FAF5F0', edge: '#D3C2B5', shadow: '#4A2A30' },
   cream: { back: '#F3ECDD', front: '#FCF9F2', edge: '#DACDB5', shadow: '#2F3B2C' },
   midnight: { back: '#323A55', front: '#434B68', edge: '#3B4460', shadow: '#05070E' },
+  navy: { back: '#1B3366', front: '#24407A', edge: '#2A3F66', shadow: '#040A1A' },
   porcelain: { back: '#E7ECF0', front: '#F7F8F9', edge: '#C6CFD7', shadow: '#2C3846' },
   paper: { back: '#F1E7DC', front: '#FBF6EF', edge: '#D9C8B8', shadow: '#3E2226' },
 }

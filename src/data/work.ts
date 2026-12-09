@@ -53,5 +53,5 @@ export const moreWork = {
   label: 'More projects',
   intro: 'A closer look at website concepts, UX research, and visual design explorations, including the decisions behind each project.',
   /** Display order of the folder gallery. Backwater Journal is featured above it. */
-  order: ['porchlight', 'afterglow-cinema', 'wovenward', 'aic-museum-experience', 'typography-systems'],
+  order: ['bayvelto', 'porchlight', 'afterglow-cinema', 'wovenward', 'aic-museum-experience', 'typography-systems'],
 }

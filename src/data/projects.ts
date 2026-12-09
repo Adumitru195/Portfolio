@@ -16,6 +16,21 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: 'bayvelto',
+    title: 'Bayvelto',
+    subtitle: 'Shop operations for detailing, ceramic coating and paint protection film studios',
+    description:
+      'An independent SaaS product concept that connects scheduling, customer and vehicle records, inspections, work orders and invoicing in one service journey. Designed in Figma and built as a working responsive prototype with fictional data and simulated payments.',
+    role: 'Product direction, with AI-assisted UX/UI design, front-end implementation and technical testing',
+    tags: ['Product Design', 'SaaS', 'Responsive Web', 'Design System'],
+    year: '2026',
+    image: '/Portfolio/projects/bayvelto/card-bayvelto.webp',
+    imageAlt:
+      'Bayvelto cover: the headline “Automotive operations, connected.” beside the V1.1 owner Overview in a browser window and the technician My jobs screen on a phone',
+    cardBackground: '#F3F6FC',
+    featured: true,
+  },
+  {
     id: 'aic-museum-experience',
     title: 'AIC Museum Experience',
     subtitle: 'Academic Group Project · UXD 260: Research & Evaluation · DePaul University',
