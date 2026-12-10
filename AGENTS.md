@@ -4,7 +4,41 @@ This file defines conventions, context, and rules for AI agents (Claude Code, Cu
 
 ## Project Overview
 
-Andrew Dumitru's UX/product design portfolio — a TypeScript React (Vite) single-page application deployed to GitHub Pages at `https://adumitru195.github.io/Portfolio/`.
+Andrew Dumitru's UX/product design portfolio, branded **Anatomy of Design** (wordmark `anatomy.of.design`; the independent practice of one designer, never imply a team) — a TypeScript React (Vite) single-page application deployed to GitHub Pages at `https://adumitru195.github.io/Portfolio/`.
+
+## Rebrand: Anatomy of Design (branch `feat/anatomy-of-design-rebrand`, not yet approved or merged)
+
+The rebrand supersedes the indigo/lavender rules below where they conflict:
+
+- **Palette:** see the Cobalt design system below. No gradient text (`.text-gradient` is a solid `#6D7079`, used for large second headline lines).
+- **Wordmark:** `src/components/Wordmark.tsx` (`anatomy.of.design`). Brand name for labels/titles: "Anatomy of Design". Page titles: `<Page> · Anatomy of Design — Andrew Dumitru`.
+- **Hero:** `src/sections/Hero.tsx` (large four-line headline on desktop) with the real-time Three.js sculpture, `src/components/hero/HeroSculpture.tsx` (wrapper + 2D still fallback) and `HeroSculptureScene.tsx` (raw three, one shader-displaced plane). The folds are a Gerstner-style table (`WAVES` in `src/lib/sculpture.ts`: each wave also pushes points sideways, so crests overlap). The vertex shader is generated from that table (`surfaceGlsl()`) and the still fallback evaluates the same `surfacePoint`, so edit the table only. Scene is lazy, pauses offscreen / hidden tab, is still under reduced motion, disposes on unmount, DPR capped. The old `HeroWorkspace*` files are unused but kept for reversibility.
+- **Selected Work:** `src/sections/Work.tsx` is a two-column, two-row grid of four art-directed project showcases (`selectedWork` in `src/data/work.ts`, reading order: Backwater Journal, Bayvelto / Afterglow Cinema, Wovenward; one column on phones), followed by a quieter three-column secondary grid for Porchlight, AIC Museum Experience and Typography Systems (one column below 40rem; two columns through md). There are no carousel controls. Backwater's map credit stays under the featured grid. Statuses ("Released product", "Personal concept") come from `work-folders.ts`; never change them in the art. The old carousel, `FeaturedProject`, `ProjectFolderCard` and `FolderPaper*` are unused.
+- **Project showcase** (`src/components/work/showcase/`): `ProjectShowcase.tsx` is the reusable card (the whole card is one link; the stage is `aria-hidden`, and a visually hidden line carries a preview description), `art.tsx` holds each project's composition, `useShowcaseMotion.ts` the pointer motion, `.sc-*` in `index.css` the styles. A stage is a 16:9 box (4:3 below 40rem) laid out in `cqw` (1 = 1% of its width) with independent layers: background, type, devices, framed cards and art plates, and paper pages. Motion is transform-only and outside React: on a fine pointer with motion allowed the stage tilts ~2deg and layers drift by `data-depth`, easing back to rest on leave; hover lifts devices and nudges the arrow. Touch, keyboard and reduced motion (system or footer toggle) get the static composition. No extra canvases or animation libraries.
+- **Showcase art rules:** use only each project's real captures, built into `public/projects/showcase/` by `scripts/showcase-assets.py` (resized copies; originals are never touched). Each card uses its own palette and typeface (Backwater: forest, cream, gold, Newsreader; Bayvelto: its blue/navy, Sora; Afterglow: midnight/lavender, Space Grotesk, a cinema "what's on" app and not a streaming service; Wovenward: linen, clay, Newsreader). Copy on the art is limited to the project name and plain descriptors from its own case study. Add a project by adding an entry to `showcaseArt` in `art.tsx`.
+- **Nav:** Work · Services · About · Contact (no CTA pill, no theme toggle: the site has no dark mode). Section links (nav, hero CTAs, footer) point at `#/?section=<id>` and keep their click handler, so a modified click (Ctrl/Cmd/Shift, middle) opens a new tab that lands on the section (`ScrollManager` reads the query on a fresh load).
+- **Hero copy:** eyebrow "UX/UI Designer — Independent Design Practice", CTAs "Explore my work" (Work) and "Start a project" (Contact section); the attribution uses a non-breaking space so "Andrew Dumitru" stays together. Regenerate `public/og-image.png` (`scripts/og-image.mjs`) after any hero copy change.
+- Case studies keep their own palettes and typefaces.
+- **Full-page captures:** the header is `position: fixed; top: 0`. A fullPage screenshot taken while scrolled down paints it at the scroll offset (it looks like it sits by Contact). Scroll to the top before capturing.
+
+### Cobalt design system (approved Dec 2026)
+
+| Token | Value | Tailwind | Use |
+|---|---|---|---|
+| Background | `#F5F3EE` | `bg-bg` | page |
+| Ink | `#17191E` | `text-text-primary`, `ink` | headings, body, borders (`border-ink/10`) |
+| Secondary | `#6D7079` | `text-text-tone` | **large type and the logotype only**: it is 4.46:1 on the page, just under AA for small text |
+| Secondary, small text | `#52555E` / `#63666F` | `text-text-secondary` / `text-text-muted` | darker steps of the same hue for body and small text (AA) |
+| Cobalt Blue | `#234CC7` | `accent`, `cobalt` | primary CTA fill, links, active/hover states, "design" in the wordmark, "Meaningful experiences.", focus rings, service-illustration accents |
+| Soft Cobalt | `#DEE6FA` | `accent-highlight`, `cobalt-soft`, `lavender` | tints: footer panel, illustration plates, secondary-CTA hover, selection |
+| Deep Cobalt | `#19399D` | `accent-dim`, `cobalt-deep` | hover/pressed, text on Soft Cobalt |
+| White | `#FFFFFF` | `white` | text on cobalt (7.2:1), surfaces |
+
+- Use cobalt selectively: one cobalt headline line per view, CTAs, nav states, carousel controls, small marks. Never as a large text block; never recolour a project's own artwork or identity (case studies keep their own palettes).
+- Primary CTA: cobalt fill, white text. Secondary CTA: cobalt outline and text, Soft Cobalt hover.
+- The hero sculpture (`PALETTE` in `src/lib/sculpture.ts`): navy `#091230` shadows, deep cobalt, cobalt, silver `#D4DAE6` highlights. The shader and the still fallback share it.
+- Hero headline is two lines from 1280px up (`xl`), natural wrapping below. Check it still clears the sculpture's fade after changing either.
+- **Screenshots:** the hero/Work images and About photos are `loading="lazy"`. Before a full-page capture, scroll the page to the bottom in steps, wait until every `img.complete`, then scroll back to the top (the header is fixed). Don't disable lazy loading for captures.
 
 ## Tech Stack
 
@@ -30,14 +64,14 @@ This project follows the [taste-skill](https://github.com/Leonxlnx/taste-skill) 
 
 **Non-negotiable rules:**
 - Headlines: Cabinet Grotesk, tight tracking, fluid `clamp()` sizes tuned per section (see `src/sections/Hero.tsx`)
-- Max 1 accent color (indigo `#4F46E5`) — no visual chaos
+- One accent family: **Cobalt Blue** (see Cobalt design system below) — no visual chaos
 - Centered hero sections are BANNED (variance > 4)
-- AI purple (`#8B5CF6`) is FORBIDDEN
+- AI purple (`#8B5CF6`) and the old indigo (`#4F46E5`) are FORBIDDEN
 - Animations ONLY use `transform` and `opacity` (GPU-accelerated)
 - `min-h-[100dvh]` instead of `h-screen`
 - No emojis — Phosphor icons only
-- Light theme: off-white background `#F7F7F5`, white surfaces, dark ink text `#1C1C1C` / `#4B4B4B`. Lavender tints (`lavender-*`) for the footer panel
-- Tinted shadows (indigo-tinted, e.g. `rgba(46,43,110,…)`, never pure black)
+- Light theme: ivory background `#F5F3EE`, white surfaces, ink `#17191E`. `lavender-*` tokens are now Soft Cobalt tints (footer panel, illustration plates)
+- Tinted shadows (warm ink-tinted, e.g. `rgba(40,36,28,…)`, never pure black)
 - When motion > 5: Framer Motion `useMotionValue` + spring physics (`stiffness: 100, damping: 20`)
 
 ## Creative Direction: Tactile Digital Workspace
@@ -75,7 +109,7 @@ Services illustrations are deliberately CSS 3D, not WebGL: `src/components/servi
 
 ### Homepage structure (current)
 
-`src/App.tsx` renders the homepage eagerly: Hero → Services → Work (featured Backwater Journal + folder gallery) → AboutPreview → Contact, with Navbar and Footer. The About page and the case-study route are `React.lazy` routes, so the homepage doesn't download them.
+`src/App.tsx` renders the homepage eagerly: Hero → Work (horizontal carousel of four + "More projects" list) → Services → AboutPreview → Contact, with Navbar and Footer. The About page and the case-study route are `React.lazy` routes, so the homepage doesn't download them.
 
 - Copy lives in `src/data/`: `hero.ts`, `services.ts`, `work.ts`, `work-folders.ts`, `about.ts` (`aboutPreview`), `contact.ts`.
 - **Backwater Journal screenshots:** the product-tour screens in `public/projects/backwater-journal/` are byte-identical to the website's `images/app/`. All except Explore are the pre-1.0 captures from July 2026 (the New Catch form shows Jul 6); Explore was recaptured after 1.1.0. No 1.2.0 screenshots exist yet: never caption these as showing the latest release.
@@ -192,7 +226,7 @@ Whichever is chosen must keep existing `#/project/<id>` links working (redirect 
 
 ## Testing
 
-Currently this project has no test suite. If tests are added:
+Browser regression checks live in `tests/regression/` (Playwright, run with `node tests/regression/run-all.mjs` against a production preview on :4199; see its README for setup). There are no unit tests yet. If unit tests are added:
 - Use **Vitest** (matches Vite ecosystem)
 - Place tests alongside source files with `.test.ts` or `.test.tsx` suffix
 - Run tests with `npm run test`

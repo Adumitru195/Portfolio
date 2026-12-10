@@ -42,9 +42,9 @@ export const contact = {
 }
 
 export const footer = {
-  wordmark: person.name.split(' ')[0],
-  tagline: ['Independent designer & digital product builder.', 'Based in Chicago, Illinois.'],
-  copyrightName: person.name,
+  brand: 'Anatomy of Design',
+  tagline: ['The independent design practice of Andrew Dumitru.', 'UX/UI design and development, based in Chicago, Illinois.'],
+  copyrightName: 'Anatomy of Design · Andrew Dumitru',
   reduceMotion: {
     label: 'Reduce motion',
     systemNote: 'On in your system settings',

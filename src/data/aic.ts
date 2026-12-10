@@ -70,7 +70,7 @@ export const supportLabels: Record<SupportLevel, { label: string; short: string 
 }
 
 export const aic = {
-  documentTitle: 'AIC Museum Experience · Andrew Dumitru',
+  documentTitle: 'AIC Museum Experience · Anatomy of Design — Andrew Dumitru',
 
   opening: {
     eyebrow: 'Academic team project · UX research',

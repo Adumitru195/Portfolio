@@ -382,7 +382,7 @@ export default function WovenwardCaseStudy() {
   useEffect(() => {
     window.scrollTo(0, 0)
     const previous = document.title
-    document.title = 'Wovenward · Andrew Dumitru'
+    document.title = 'Wovenward · Anatomy of Design — Andrew Dumitru'
     return () => {
       document.title = previous
     }

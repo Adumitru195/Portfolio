@@ -1,113 +1,85 @@
-import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowRight } from '@phosphor-icons/react'
-import { staggerContainer, fadeUp, slideInLeft, lineMask, lineReveal } from '@/lib/motion'
+import { ArrowRight } from '@phosphor-icons/react'
+import { staggerContainer, fadeUp } from '@/lib/motion'
 import { heroCopy } from '@/data/hero'
-import { person } from '@/data/person'
-import { useSiteNavigation } from '@/hooks/useSiteNavigation'
-import HeroWorkspace from '@/components/hero/HeroWorkspace'
-import MapAttribution from '@/components/MapAttribution'
+import { sectionTo, useSiteNavigation } from '@/hooks/useSiteNavigation'
+import HeroSculpture from '@/components/hero/HeroSculpture'
 
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent'
 
 /**
- * The homepage opening: copy on the left, the workspace composition on the
- * right (below the copy on phones and tablets). The copy never waits on the
- * composition, and the composition never covers the copy or its links.
+ * The homepage opening: an editorial column of copy on the left and the
+ * real-time woven-metal sculpture on the right. On desktop the sculpture
+ * sits behind the copy and bleeds off the right edge; on phones and tablets
+ * it follows the copy as a cropped band. It never takes pointer events and
+ * the copy never waits on it.
  */
 export default function Hero() {
-  const heroRef = useRef<HTMLElement>(null)
   const { goToSection } = useSiteNavigation()
-
   return (
     <section
-      ref={heroRef}
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden px-6 md:px-10 pt-28 pb-20 md:pt-32 lg:min-h-[100dvh] lg:flex lg:items-center lg:pt-24 lg:pb-14"
+      className="relative overflow-hidden px-6 pt-28 md:px-10 md:pt-32 lg:flex lg:min-h-[min(100dvh,54rem)] lg:items-center lg:pb-12 lg:pt-24"
     >
-      <div className="content-wide grid grid-cols-1 items-center gap-y-14 md:gap-y-16 lg:grid-cols-12 lg:gap-x-12">
-        <motion.div
-          className="relative z-10 lg:col-span-6"
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.div variants={slideInLeft} className="mb-8 md:mb-10">
-            <span className="inline-flex items-center gap-2 text-xs font-medium text-text-secondary border border-subtle rounded-full px-3 py-1.5 bg-bg">
-              {/* Two pulses (4s), then steady */}
-              <span className="w-1.5 h-1.5 rounded-full bg-accent motion-safe:animate-pulse motion-safe:[animation-iteration-count:2]" />
-              {heroCopy.badge}
-            </span>
-          </motion.div>
 
-          {/* Per-line mask reveal */}
+      <div className="content-wide relative z-10 lg:grid lg:grid-cols-12">
+        <motion.div className="lg:col-span-6 xl:col-span-8" variants={staggerContainer} initial="hidden" animate="visible">
+          <motion.p
+            variants={fadeUp}
+            className="mb-8 text-xs font-medium uppercase tracking-[0.18em] text-text-secondary md:mb-10"
+          >
+            {heroCopy.eyebrow}
+          </motion.p>
+
           <motion.h1
             id="hero-heading"
-            variants={lineMask}
-            className="font-display font-black text-[clamp(2.75rem,1.1rem+5.4vw,4.5rem)] lg:text-[clamp(3.5rem,0.9rem+4.1vw,5.5rem)] tracking-[-0.03em] text-text-primary leading-[1.02] mb-9 md:mb-11"
+            variants={fadeUp}
+            className="mb-8 md:mb-10 font-display text-[clamp(3rem,1.4rem+7.4vw,5.25rem)] lg:text-[clamp(3.75rem,1rem+5.4vw,7rem)] xl:text-[clamp(3.5rem,4.9vw,7.25rem)] font-bold text-balance leading-[0.95] tracking-[-0.035em] text-text-primary md:mb-10"
           >
             {heroCopy.headline.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
-                <motion.span
-                  variants={lineReveal}
-                  className={`block ${i === heroCopy.headline.length - 1 ? 'text-gradient' : ''}`}
-                >
-                  {line}
-                </motion.span>
+              <span key={line} className={`block xl:whitespace-nowrap ${i === heroCopy.headline.length - 1 ? 'text-cobalt' : ''}`}>
+                {line}
               </span>
             ))}
           </motion.h1>
 
-          <motion.div variants={fadeUp}>
-            <p className="text-text-secondary text-base md:text-lg leading-relaxed max-w-[34rem] text-pretty">
-              {person.tagline}
-            </p>
-            <p className="mt-4 flex flex-wrap items-center gap-x-2 text-sm text-text-secondary">
-              <span>{heroCopy.location}</span>
-              <span aria-hidden="true">·</span>
-              <span>{heroCopy.locationNote}</span>
-            </p>
-          </motion.div>
+          <motion.p variants={fadeUp} className="max-w-[30rem] text-pretty text-base leading-relaxed text-text-secondary md:text-lg">
+            {heroCopy.description}
+          </motion.p>
 
-          <motion.div variants={fadeUp} className="mt-9 md:mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
+          <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4 md:mt-10">
             <Link
-              to="/"
+              to={sectionTo('work')}
               state={{ scrollTo: 'work' }}
               onClick={(e) => goToSection(e, 'work')}
-              className={`group inline-flex min-h-[44px] items-center gap-2 bg-accent hover:bg-accent-dim text-white text-sm font-medium px-5 rounded-full transition-colors duration-200 ${focusRing}`}
+              className={`group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-6 text-sm font-medium text-white transition-colors duration-200 hover:bg-accent-dim ${focusRing}`}
             >
               {heroCopy.primaryCta}
-              <ArrowDown
-                size={14}
-                weight="bold"
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-              />
-            </Link>
-            <Link
-              to="/"
-              state={{ scrollTo: 'contact' }}
-              onClick={(e) => goToSection(e, 'contact')}
-              className={`group inline-flex min-h-[44px] items-center gap-2 border border-subtle bg-bg hover:border-text-muted text-text-primary text-sm font-medium px-5 rounded-full transition-colors duration-200 ${focusRing}`}
-            >
-              {heroCopy.secondaryCta}
               <ArrowRight
                 size={14}
                 weight="bold"
                 aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
               />
             </Link>
+            <Link
+              to={sectionTo('contact')}
+              state={{ scrollTo: 'contact' }}
+              onClick={(e) => goToSection(e, 'contact')}
+              className={`inline-flex min-h-[44px] items-center rounded-full border border-cobalt px-6 text-sm font-medium text-cobalt transition-colors duration-200 hover:bg-cobalt-soft hover:text-cobalt-deep ${focusRing}`}
+            >
+              {heroCopy.secondaryCta}
+            </Link>
           </motion.div>
-        </motion.div>
 
-        <div className="lg:col-span-6 w-full max-w-[38rem] md:ml-auto lg:max-w-none">
-          <HeroWorkspace interactionRef={heroRef} />
-          <MapAttribution subject="Backwater Journal map" className="mt-3 text-right text-text-muted" linkClassName={focusRing} />
-        </div>
+          <motion.p variants={fadeUp} className="mt-10 max-w-[26rem] text-pretty border-t border-ink/10 pt-5 text-sm text-text-muted md:mt-16">
+            {heroCopy.attribution}
+          </motion.p>
+        </motion.div>
       </div>
+      <HeroSculpture className="-mx-6 mt-8 h-[26rem] sm:h-[30rem] md:-mx-10 lg:absolute lg:inset-y-0 lg:left-auto lg:right-0 lg:mx-0 lg:mt-0 lg:h-auto lg:w-[58%] xl:w-[52%] lg:[mask-image:linear-gradient(to_right,transparent_0%,transparent_20%,#000_50%)]" />
     </section>
   )
 }

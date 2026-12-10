@@ -2,9 +2,12 @@ import { useCallback, useEffect, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
-export type HomeSection = 'work' | 'contact'
+export type HomeSection = 'services' | 'work' | 'contact'
 
-const SPY_SECTIONS: HomeSection[] = ['work', 'contact']
+/** Link target for a homepage section. The query lets "open in new tab" land on the section (see ScrollManager). */
+export const sectionTo = (id: HomeSection) => ({ pathname: '/', search: `?section=${id}` })
+
+const SPY_SECTIONS: HomeSection[] = ['work', 'services', 'contact']
 
 /**
  * Navigation between the homepage sections and standalone pages.
@@ -21,6 +24,8 @@ export function useSiteNavigation() {
   const goToSection = useCallback(
     (event: MouseEvent, id: HomeSection | 'top') => {
       if (!onHome) return
+      // Let the browser handle modified and non-primary clicks (open in new tab or window).
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       event.preventDefault()
       if (id === 'top') window.scrollTo({ top: 0, behavior: 'smooth' })
       else document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })

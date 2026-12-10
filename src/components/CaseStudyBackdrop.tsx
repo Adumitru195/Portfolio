@@ -10,7 +10,7 @@ import { supportsWebGL } from '@/lib/webgl'
  * Full-page ambient backdrop for case study pages.
  *
  * A fixed Three.js layer that stays behind the content for the whole read:
- * the same indigo wireframe wave used in the hero, plus a sparse field of
+ * the same cobalt wireframe wave used in the hero, plus a sparse field of
  * floating points. Scrolling through the case study slowly tilts the wave,
  * drifts the camera, and turns the point field, so the backdrop moves with
  * the reader instead of ending after the header.
@@ -23,7 +23,7 @@ import { supportsWebGL } from '@/lib/webgl'
  *  - Without WebGL, or if the context is lost, a static grid renders instead.
  */
 
-const ACCENT = '#4F46E5'
+const ACCENT = '#234CC7'
 
 const SEGMENTS = 40
 const PLANE_WIDTH = 22

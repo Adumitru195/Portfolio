@@ -21,7 +21,7 @@ export const projects: Project[] = [
     subtitle: 'Shop operations for detailing, ceramic coating and paint protection film studios',
     description:
       'An independent SaaS product concept that connects scheduling, customer and vehicle records, inspections, work orders and invoicing in one service journey. Designed in Figma and built as a working responsive prototype with fictional data and simulated payments.',
-    role: 'Product direction, with AI-assisted UX/UI design, front-end implementation and technical testing',
+    role: 'UX/UI Design · Frontend Development · Interactive Prototyping',
     tags: ['Product Design', 'SaaS', 'Responsive Web', 'Design System'],
     year: '2026',
     image: '/Portfolio/projects/bayvelto/card-bayvelto.webp',

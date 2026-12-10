@@ -8,3 +8,6 @@ dist
 
 # Walkthrough tools: frames, reviews and player-check reports
 scripts/walkthroughs/.output/
+
+# Local review captures, archived videos and internal handoff notes (kept on disk, not published)
+docs/rebrand-review/

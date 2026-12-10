@@ -729,7 +729,7 @@ export default function TypographySystemsCaseStudy() {
 
   useEffect(() => {
     const previous = document.title
-    document.title = 'Typography Systems · Andrew Dumitru'
+    document.title = 'Typography Systems · Anatomy of Design — Andrew Dumitru'
     return () => {
       document.title = previous
     }

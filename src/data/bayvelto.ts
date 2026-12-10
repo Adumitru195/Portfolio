@@ -29,8 +29,8 @@ export const bayvelto: BayCaseStudy = {
       'Bayvelto is a product concept for detailing, ceramic coating and paint protection film shops. It brings scheduling, customer and vehicle records, inspections, work orders and invoicing into one connected service journey, designed in Figma and built as a working responsive prototype.',
     meta: [
       { label: 'Project type', value: 'Independent SaaS product concept' },
-      { label: 'My role', value: 'Product direction, with AI-assisted UX/UI design, front-end implementation and technical testing' },
-      { label: 'Tools', value: 'Figma · HTML, CSS and JavaScript · automated Chromium tests' },
+      { label: 'My role', value: 'UX/UI Design · Frontend Development · Interactive Prototyping' },
+      { label: 'Tools', value: 'Figma · HTML, CSS and JavaScript · automated Chromium tests · AI-assisted design and development' },
       { label: 'Deliverables', value: 'Figma project (research, flows, brand, design system), working responsive prototype, walkthrough' },
       { label: 'Industry', value: 'Automotive services' },
       { label: 'Year', value: '2026 · nine releases, V0.1 to V1.1' },

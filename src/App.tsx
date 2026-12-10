@@ -27,8 +27,8 @@ function Home() {
       <Navbar />
       <main className="overflow-x-clip">
         <Hero />
-        <Services />
         <Work />
+        <Services />
         <AboutPreview />
         <Contact />
       </main>

@@ -59,7 +59,7 @@ const lift = (px: number) => ({ transform: `translateZ(${px}px)` })
 
 function BrowserWindow({ children }: { children: ReactNode }) {
   return (
-    <div className="absolute left-[8%] top-[9%] h-[82%] w-[84%] rounded-[1.3em] border border-desk-line bg-white shadow-[0_0.2em_0.4em_rgba(46,43,110,0.05),0_1.6em_3.2em_-1.4em_rgba(46,43,110,0.32)] [transform-style:preserve-3d]">
+    <div className="absolute left-[8%] top-[9%] h-[82%] w-[84%] rounded-[1.3em] border border-desk-line bg-white shadow-[0_0.2em_0.4em_rgba(40,36,28,0.05),0_1.6em_3.2em_-1.4em_rgba(40,36,28,0.32)] [transform-style:preserve-3d]">
       <div className="absolute inset-x-0 top-0 flex h-[8%] items-center gap-[0.55em] border-b border-desk-line px-[1.4em]">
         <span className="h-[0.75em] w-[0.75em] rounded-full bg-sketch" />
         <span className="h-[0.75em] w-[0.75em] rounded-full bg-sketch" />
@@ -100,7 +100,7 @@ function Bar({ className }: { className: string }) {
 
 function Cursor() {
   return (
-    <svg viewBox="0 0 24 24" className="h-full w-full drop-shadow-[0_0.15em_0.25em_rgba(46,43,110,0.35)]" focusable="false">
+    <svg viewBox="0 0 24 24" className="h-full w-full drop-shadow-[0_0.15em_0.25em_rgba(40,36,28,0.35)]" focusable="false">
       <path d="M5 3 L19 12.5 L12.4 13.8 L9.2 20 Z" className="fill-text-primary stroke-white" strokeWidth="1.4" strokeLinejoin="round" />
     </svg>
   )
@@ -339,7 +339,7 @@ const PHONE_START: Pose[] = [
 
 function Phone({ children }: { children: ReactNode }) {
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-[2.2em] border border-desk-line bg-white shadow-[0_0.2em_0.4em_rgba(46,43,110,0.05),0_1.4em_2.8em_-1.2em_rgba(46,43,110,0.34)]">
+    <div className="relative h-full w-full overflow-hidden rounded-[2.2em] border border-desk-line bg-white shadow-[0_0.2em_0.4em_rgba(40,36,28,0.05),0_1.4em_2.8em_-1.2em_rgba(40,36,28,0.34)]">
       <span className="absolute left-1/2 top-[3%] h-[2.4%] w-[30%] -translate-x-1/2 rounded-full bg-sketch" />
       <div className="absolute inset-x-[9%] bottom-[5%] top-[9%]">{children}</div>
     </div>

@@ -52,7 +52,7 @@ export const sources = {
 const latestRelease = `Version ${backwaterRelease.latest.version} · ${backwaterRelease.latest.date}`
 
 export const backwater = {
-  documentTitle: 'Backwater Journal · Andrew Dumitru',
+  documentTitle: 'Backwater Journal · Anatomy of Design — Andrew Dumitru',
   runningHead: 'Product design + development / iOS',
 
   opening: {

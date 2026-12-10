@@ -379,7 +379,7 @@ export default function AfterglowCaseStudy() {
   useEffect(() => {
     window.scrollTo(0, 0)
     const previous = document.title
-    document.title = 'Afterglow Cinema · Andrew Dumitru'
+    document.title = 'Afterglow Cinema · Anatomy of Design — Andrew Dumitru'
     return () => {
       document.title = previous
     }

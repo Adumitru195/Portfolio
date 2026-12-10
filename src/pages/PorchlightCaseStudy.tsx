@@ -541,7 +541,7 @@ export default function PorchlightCaseStudy() {
   useEffect(() => {
     window.scrollTo(0, 0)
     const previous = document.title
-    document.title = 'Porchlight · Andrew Dumitru'
+    document.title = 'Porchlight · Anatomy of Design — Andrew Dumitru'
     return () => {
       document.title = previous
     }

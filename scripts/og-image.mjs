@@ -1,5 +1,6 @@
 // Captures the social preview image (public/og-image.png, 1200 x 630) from
-// the real homepage hero, with motion reduced so the composition is still.
+// the real homepage hero at 1280 x 672 CSS px, scaled to 1200 x 630 so the two-line headline shows (wordmark, headline and the sculpture's still frame),
+// with motion reduced so the composition is still. Set PW_CHANNEL=msedge to use an installed Edge.
 //
 // Run with the production build served locally, and Playwright installed
 // without adding it to package.json:
@@ -22,21 +23,13 @@ try {
   process.exit(1)
 }
 
-const browser = await chromium.launch()
-const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
+const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL, args: ['--use-gl=angle', '--enable-unsafe-swiftshader'] } : {})
+const page = await browser.newPage({ viewport: { width: 1280, height: 672 }, deviceScaleFactor: 0.9375 })
 await page.emulateMedia({ reducedMotion: 'reduce' })
 await page.goto(`${base}#/`, { waitUntil: 'networkidle' })
-// The navigation and scroll bar belong to the page, not the preview.
-await page.addStyleTag({ content: 'header.fixed, .fixed { display: none !important; }' })
 await page.evaluate(() => document.fonts.ready)
-await page.waitForTimeout(1500)
-const hero = await page.$('section[aria-labelledby=hero-heading]')
-const box = await hero.boundingBox()
-// Centre the 630px-tall crop on the hero's content.
-const content = await page.$('section[aria-labelledby=hero-heading] .content-wide')
-const c = await content.boundingBox()
-const y = Math.max(box.y, Math.round(c.y + c.height / 2 - 315))
-// Page-relative crop, so it can extend past the 630px viewport.
-await page.screenshot({ path: resolve(root, 'public/og-image.png'), fullPage: true, clip: { x: 0, y, width: 1200, height: 630 } })
+await page.waitForTimeout(2500)
+// The first viewport is the preview: wordmark, headline and the sculpture's still frame.
+await page.screenshot({ path: resolve(root, 'public/og-image.png') })
 await browser.close()
 console.log('public/og-image.png written')

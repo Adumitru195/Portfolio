@@ -16,7 +16,7 @@ import { useLocation, useNavigationType } from 'react-router-dom'
  * Same-page section links still scroll smoothly on their own.
  */
 
-const SECTIONS = new Set(['work', 'contact'])
+const SECTIONS = new Set(['work', 'services', 'contact'])
 const STORAGE_KEY = 'portfolio-scroll-positions'
 
 type Positions = Record<string, number>

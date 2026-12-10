@@ -17,7 +17,7 @@ export default function Services() {
   const reveal = useReveal({ once: true, margin: '-10% 0px' })
 
   return (
-    <section aria-labelledby="services-heading" className="section-space px-6 md:px-10">
+    <section id="services" aria-labelledby="services-heading" className="section-space px-6 md:px-10">
       <div className="content-wide">
         <motion.header
           variants={staggerContainer}
@@ -31,7 +31,7 @@ export default function Services() {
             </div>
             <h2
               id="services-heading"
-              className="mt-6 font-display text-[clamp(2.5rem,1.3rem+3.6vw,4.75rem)] font-black leading-[1.02] tracking-[-0.03em] text-text-primary"
+              className="mt-6 font-display text-[clamp(2.5rem,1.3rem+3.6vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.03em] text-text-primary"
             >
               {services.heading.map((line, i) => (
                 <span key={line} className={`block ${i === services.heading.length - 1 ? 'text-gradient' : ''}`}>

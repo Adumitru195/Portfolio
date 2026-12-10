@@ -118,11 +118,13 @@ export default {
           'burgundy-dark': '#64151C',
           'burgundy-light': '#E5A3A9',
         },
-        bg: '#F7F7F5',
+        bg: '#F5F3EE',
+        // Cobalt Blue brand colours: the single accent family.
+        cobalt: { DEFAULT: '#234CC7', soft: '#DEE6FA', deep: '#19399D' },
         ink: {
-          DEFAULT: '#0a0a0a',
-          soft: '#1C1C1C',
-          muted: '#3a3a3a',
+          DEFAULT: '#17191E',
+          soft: '#1F2229',
+          muted: '#3A3D45',
         },
         surface: {
           DEFAULT: '#FFFFFF',
@@ -130,15 +132,15 @@ export default {
           overlay: '#EBEBEA',
         },
         accent: {
-          DEFAULT: '#4F46E5',
-          dim: '#4338CA',
-          highlight: '#E0E7FF',
+          DEFAULT: '#234CC7',
+          dim: '#19399D',
+          highlight: '#DEE6FA',
         },
         // Homepage hero workspace: the work surface under the composition.
         desk: {
-          DEFAULT: '#F1F0EC',
-          line: '#E4E2DC',
-          dot: '#CFCBC2',
+          DEFAULT: '#EDEBE6',
+          line: '#DEDBD3',
+          dot: '#C9C6BE',
         },
         // Wireframe greys inside the service illustrations (sketch state).
         sketch: {
@@ -159,21 +161,25 @@ export default {
           ink: '#1F2A24',
           brass: '#D9A441',
         },
-        // Pale lavender tints of the indigo accent: the footer panel and its
+        // Soft Cobalt tints (token name kept from the earlier lavender): the footer panel and its
         // divider. The contact composition (src/lib/designStack.ts) uses DEFAULT.
         lavender: {
-          DEFAULT: '#E4E1FA',
-          mid: '#C7C1F6',
-          soft: '#EEECFB',
-          line: '#D6D2F2',
+          DEFAULT: '#DEE6FA',
+          mid: '#B7C6EE',
+          soft: '#E9EEFB',
+          line: '#CBD6F2',
         },
         text: {
-          primary: '#1C1C1C',
-          secondary: '#4B4B4B',
+          primary: '#17191E',
+          // Brand secondary (#6D7079) is 4.46:1 on the page, just under AA for
+          // small text: it is used for large type (`tone`) and the logotype.
+          // Small text uses these two slightly darker steps of the same hue.
+          secondary: '#52555E',
+          tone: '#6D7079',
           // AA for small text: 4.97:1 on the page background, 4.5:1 on the
           // lavender footer (was #9A9A9A, 2.6:1). Same grey the gradient
           // headlines end on.
-          muted: '#6B6B6B',
+          muted: '#63666F',
         },
       },
       letterSpacing: {

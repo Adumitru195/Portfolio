@@ -20,8 +20,8 @@ const focusRing =
 // The homepage's button styles.
 const primaryButton = `group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-white transition-colors duration-200 hover:bg-accent-dim ${focusRing}`
 const secondaryButton = `group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-subtle bg-bg px-5 text-sm font-medium text-text-primary transition-colors duration-200 hover:border-text-muted ${focusRing}`
-const sectionHeading = 'font-display font-black text-[clamp(2.25rem,1.3rem+3vw,4rem)] tracking-[-0.03em] leading-[1.02] text-text-primary'
-const cardShadow = 'shadow-[0_1px_2px_rgba(46,43,110,0.06),0_22px_40px_-22px_rgba(46,43,110,0.38)]'
+const sectionHeading = 'font-display font-bold text-[clamp(2.25rem,1.3rem+3vw,4rem)] tracking-[-0.03em] leading-[1.02] text-text-primary'
+const cardShadow = 'shadow-[0_1px_2px_rgba(40,36,28,0.06),0_22px_40px_-22px_rgba(40,36,28,0.38)]'
 
 function Label({ children }: { children: string }) {
   return (
@@ -104,7 +104,7 @@ export default function AboutPage() {
 
   useEffect(() => {
     const previous = document.title
-    document.title = `About | ${person.name}`
+    document.title = `About · Anatomy of Design — ${person.name}`
     return () => {
       document.title = previous
     }
@@ -127,7 +127,7 @@ export default function AboutPage() {
               <motion.h1
                 id="about-heading"
                 variants={lineMask}
-                className="font-display font-black text-[clamp(2.75rem,1.5rem+3.4vw,4.5rem)] tracking-tightest leading-[0.94] text-text-primary mb-10"
+                className="font-display font-bold text-[clamp(2.75rem,1.5rem+3.4vw,4.5rem)] tracking-tightest leading-[0.94] text-text-primary mb-10"
               >
                 {opening.headline.map((line, i) => (
                   <span key={line} className="block overflow-hidden pb-[0.1em] -mb-[0.1em]">
@@ -228,13 +228,13 @@ export default function AboutPage() {
               <motion.article
                 variants={fadeUp}
                 aria-labelledby="degree-school"
-                className="relative flex flex-col overflow-hidden rounded-[22px] border border-desk-line bg-surface p-7 shadow-[0_1px_2px_rgba(46,43,110,0.04),0_30px_60px_-44px_rgba(46,43,110,0.3)] sm:p-10 lg:col-span-7 lg:p-12"
+                className="relative flex flex-col overflow-hidden rounded-[22px] border border-desk-line bg-surface p-7 shadow-[0_1px_2px_rgba(40,36,28,0.04),0_30px_60px_-44px_rgba(40,36,28,0.3)] sm:p-10 lg:col-span-7 lg:p-12"
               >
                 <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-accent" />
                 <p className="text-xs font-medium uppercase tracking-widest text-text-secondary">{education.degree.kind}</p>
                 <h3
                   id="degree-school"
-                  className="mt-5 font-display text-[clamp(2rem,1.4rem+2vw,3.25rem)] font-black leading-[1.02] tracking-[-0.025em] text-text-primary"
+                  className="mt-5 font-display text-[clamp(2rem,1.4rem+2vw,3.25rem)] font-bold leading-[1.02] tracking-[-0.025em] text-text-primary"
                 >
                   {education.degree.school}
                 </h3>
@@ -366,7 +366,7 @@ export default function AboutPage() {
                 whileInView={revealsEnabled ? { opacity: 1, y: 0 } : undefined}
                 viewport={{ once: true, margin: '-15% 0px' }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="m-0 mx-auto max-w-[40rem] rotate-[1.5deg] rounded-[8px] bg-white p-[2.5%] shadow-[0_2px_4px_rgba(46,43,110,0.06),0_36px_64px_-30px_rgba(46,43,110,0.4)]"
+                className="m-0 mx-auto max-w-[40rem] rotate-[1.5deg] rounded-[8px] bg-white p-[2.5%] shadow-[0_2px_4px_rgba(40,36,28,0.06),0_36px_64px_-30px_rgba(40,36,28,0.4)]"
               >
                 <img
                   src={aboutPhotos.beyond.sources[aboutPhotos.beyond.sources.length - 1].src}
@@ -387,13 +387,13 @@ export default function AboutPage() {
         {/* 6. Closing: the homepage contact panel's language */}
         <section aria-labelledby="closing-heading" className="px-6 pb-10 pt-4 md:px-10 md:pb-12">
           <div className="content-wide">
-            <div className="grid grid-cols-1 overflow-hidden rounded-[28px] border border-desk-line bg-surface shadow-[0_1px_2px_rgba(46,43,110,0.04),0_30px_60px_-40px_rgba(46,43,110,0.25)] lg:grid-cols-12">
+            <div className="grid grid-cols-1 overflow-hidden rounded-[28px] border border-desk-line bg-surface shadow-[0_1px_2px_rgba(40,36,28,0.04),0_30px_60px_-40px_rgba(40,36,28,0.25)] lg:grid-cols-12">
               <motion.div {...reveal} className="min-w-0 px-5 py-12 sm:px-10 md:px-14 md:py-16 lg:col-span-7 xl:py-20 xl:pl-16">
                 <Label>{closing.label}</Label>
                 <motion.h2
                   variants={fadeUp}
                   id="closing-heading"
-                  className="font-display text-[clamp(1.875rem,1rem+3.6vw,4.5rem)] font-black leading-[1.02] tracking-[-0.03em] text-text-primary"
+                  className="font-display text-[clamp(1.875rem,1rem+3.6vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-text-primary"
                 >
                   {closing.heading}
                 </motion.h2>

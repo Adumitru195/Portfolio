@@ -2,7 +2,7 @@ import { useRef, type ReactNode, type MouseEvent as ReactMouseEvent } from 'reac
 import { motion } from 'framer-motion'
 
 /**
- * A card that lifts on hover and shows a cursor-tracked indigo sheen —
+ * A card that lifts on hover and shows a cursor-tracked cobalt sheen —
  * the same interaction used on the home Work cards. Cursor position is
  * exposed as CSS vars so the sheen follows without React re-renders.
  *

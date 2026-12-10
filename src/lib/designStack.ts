@@ -21,11 +21,11 @@ export const PERSPECTIVE = 2.8
 export const BLEED = 0.12
 
 // Colours: the accent and lavender tokens from tailwind.config.js, plus a warm ivory.
-const ACCENT = '#4F46E5'
-const IVORY = '#FBF9F4'
-const INK = '#1C1C1C'
-const LAVENDER = '#E4E1FA'
-const LAVENDER_MID = '#C7C1F6'
+const ACCENT = '#234CC7'
+const IVORY = '#FBFAF7'
+const INK = '#17191E'
+const LAVENDER = '#DEE6FA'
+const LAVENDER_MID = '#B7C6EE'
 
 export interface StackShadow {
   /** Downward offset, blur radius and spread, in stage-width percent. */
@@ -78,7 +78,7 @@ const browserFace = `
 `
 
 const typeFace = `
-  <rect width="280" height="300" fill="#DCD8FA"/>
+  <rect width="280" height="300" fill="#C9D6F4"/>
   <text x="140" y="196" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="150" fill="${INK}">Aa</text>
 `
 
@@ -89,7 +89,7 @@ const paletteFace = `
   <circle cx="318" cy="90" r="44.5" fill="#FFFDF8" stroke="#E2DDD2" stroke-width="3"/>
 `
 
-// Tinted toward the indigo accent rather than black.
+// Tinted toward the cobalt accent rather than black.
 const SHADOW_COLOR = 'rgba(55, 48, 163, 0.16)'
 
 export const PIECES: StackPiece[] = [
@@ -118,7 +118,7 @@ export const PIECES: StackPiece[] = [
     rotate: { x: 6, y: 12, z: 6 },
     depth: 2.6,
     radius: 3.6,
-    edge: '#C6BFF2',
+    edge: '#B7C6EE',
     shadow: { y: 2.6, blur: 6, spread: -1, color: SHADOW_COLOR },
     drift: 1.2,
     face: typeFace,

@@ -14,7 +14,7 @@ const focusRing =
 function Print({ photo, sizes, className }: { photo: Photo; sizes: string; className: string }) {
   const largest = photo.sources[photo.sources.length - 1]
   return (
-    <figure className={`m-0 rounded-[6px] bg-white p-[3%] shadow-[0_2px_4px_rgba(46,43,110,0.06),0_24px_48px_-22px_rgba(46,43,110,0.35)] ${className}`}>
+    <figure className={`m-0 rounded-[6px] bg-white p-[3%] shadow-[0_2px_4px_rgba(40,36,28,0.06),0_24px_48px_-22px_rgba(40,36,28,0.35)] ${className}`}>
       <img
         src={largest.src}
         srcSet={photo.sources.map((s) => `${s.src} ${s.width}w`).join(', ')}
@@ -68,7 +68,7 @@ export default function AboutPreview() {
           <motion.h2
             variants={fadeUp}
             id="about-preview-heading"
-            className="mt-6 font-display text-[clamp(2.25rem,1.3rem+3vw,4rem)] font-black leading-[1.02] tracking-[-0.03em] text-text-primary"
+            className="mt-6 font-display text-[clamp(2.25rem,1.3rem+3vw,4rem)] font-bold leading-[1.02] tracking-[-0.03em] text-text-primary"
           >
             {aboutPreview.heading.map((line, i) => (
               <span key={line} className={`block ${i === aboutPreview.heading.length - 1 ? 'text-gradient' : ''}`}>

@@ -68,11 +68,11 @@ function useWorkspaceAssets() {
 }
 
 const SHADOW: Record<PanelKind, string> = {
-  wireframe: 'shadow-[0_1px_2px_rgba(46,43,110,0.05),0_14px_30px_-18px_rgba(46,43,110,0.28)]',
-  browser: 'shadow-[0_1px_2px_rgba(46,43,110,0.06),0_30px_60px_-28px_rgba(46,43,110,0.38)]',
-  components: 'shadow-[0_1px_2px_rgba(46,43,110,0.06),0_22px_40px_-20px_rgba(46,43,110,0.36)]',
-  phone: 'drop-shadow-[0_22px_22px_rgba(46,43,110,0.22)]',
-  chip: 'shadow-[0_1px_2px_rgba(46,43,110,0.06),0_10px_22px_-12px_rgba(46,43,110,0.4)]',
+  wireframe: 'shadow-[0_1px_2px_rgba(40,36,28,0.05),0_14px_30px_-18px_rgba(40,36,28,0.28)]',
+  browser: 'shadow-[0_1px_2px_rgba(40,36,28,0.06),0_30px_60px_-28px_rgba(40,36,28,0.38)]',
+  components: 'shadow-[0_1px_2px_rgba(40,36,28,0.06),0_22px_40px_-20px_rgba(40,36,28,0.36)]',
+  phone: 'drop-shadow-[0_22px_22px_rgba(40,36,28,0.22)]',
+  chip: 'shadow-[0_1px_2px_rgba(40,36,28,0.06),0_10px_22px_-12px_rgba(40,36,28,0.4)]',
 }
 
 interface PanelProps {

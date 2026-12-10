@@ -10,11 +10,13 @@
  */
 
 export const heroCopy = {
-  badge: 'Available for freelance & collaboration',
-  headline: ['From first idea', 'to finished', 'experience.'],
-  location: 'Chicago, Illinois',
-  locationNote: 'Working remotely',
-  primaryCta: 'View my work',
+  eyebrow: 'UX/UI Designer — Independent Design Practice',
+  headline: ['Thoughtful design.', 'Meaningful experiences.'],
+  description:
+    'I help businesses and brands create intuitive websites, applications, and digital experiences that balance user needs with business goals.',
+  // Non-breaking space keeps the full name together when the line wraps.
+  attribution: 'Anatomy of Design is the independent design practice of Andrew\u00A0Dumitru.',
+  primaryCta: 'Explore my work',
   secondaryCta: 'Start a project',
 }
 

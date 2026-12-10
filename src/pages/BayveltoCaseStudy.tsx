@@ -668,7 +668,7 @@ export default function BayveltoCaseStudy() {
   useEffect(() => {
     window.scrollTo(0, 0)
     const previous = document.title
-    document.title = 'Bayvelto · Andrew Dumitru'
+    document.title = 'Bayvelto · Anatomy of Design — Andrew Dumitru'
     return () => {
       document.title = previous
     }

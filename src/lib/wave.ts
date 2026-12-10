@@ -1,7 +1,7 @@
 import type * as THREE from 'three'
 
 /**
- * Helpers for the indigo wireframe wave used by the case-study backdrop
+ * Helpers for the cobalt wireframe wave used by the case-study backdrop
  * (src/components/CaseStudyBackdrop.tsx).
  */
 

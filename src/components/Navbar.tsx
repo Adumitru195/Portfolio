@@ -1,22 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, List, X } from '@phosphor-icons/react'
+import { List, X } from '@phosphor-icons/react'
 import { Link } from 'react-router-dom'
 import { footer } from '@/data/contact'
-import { useActiveHomeSection, useSiteNavigation } from '@/hooks/useSiteNavigation'
+import Wordmark from '@/components/Wordmark'
+import { sectionTo, useActiveHomeSection, useSiteNavigation } from '@/hooks/useSiteNavigation'
 import type { HomeSection } from '@/hooks/useSiteNavigation'
 
 type NavItem =
   | { label: string; kind: 'section'; id: HomeSection }
   | { label: string; kind: 'page'; to: string }
 
-// Contact is reached through the "Start a project" button, so it isn't repeated here.
 const navItems: NavItem[] = [
   { label: 'Work', kind: 'section', id: 'work' },
+  { label: 'Services', kind: 'section', id: 'services' },
   { label: 'About', kind: 'page', to: '/about' },
+  { label: 'Contact', kind: 'section', id: 'contact' },
 ]
-
-const ctaLabel = 'Start a project'
 
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent'
@@ -67,7 +67,7 @@ export default function Navbar() {
 
   function renderLink(item: NavItem, className: string, mark: (active: boolean) => JSX.Element) {
     const active = isActive(item)
-    const classes = `${className} ${active ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary'}`
+    const classes = `${className} ${active ? 'text-cobalt' : 'text-text-secondary hover:text-cobalt'}`
     if (item.kind === 'page') {
       return (
         <Link to={item.to} aria-current={active ? 'page' : undefined} onClick={closeMenu} className={classes}>
@@ -78,7 +78,7 @@ export default function Navbar() {
     }
     return (
       <Link
-        to="/"
+        to={sectionTo(item.id)}
         state={{ scrollTo: item.id }}
         aria-current={active ? 'location' : undefined}
         onClick={(e) => {
@@ -95,7 +95,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 px-6 md:px-10 bg-bg/85 backdrop-blur-md border-b border-black/[0.06]">
+      <header className="fixed top-0 inset-x-0 z-50 px-6 md:px-10 bg-bg border-b border-ink/10">
         <nav aria-label="Main" className="content-wide h-16 flex items-center justify-between gap-6">
           <Link
             to="/"
@@ -103,11 +103,10 @@ export default function Navbar() {
               closeMenu()
               goToSection(e, 'top')
             }}
-            className={`font-display font-black text-2xl md:text-[1.625rem] leading-none tracking-tightest text-text-primary hover:opacity-80 transition-opacity duration-200 rounded-sm ${focusRing}`}
+            aria-label={`${footer.brand}, home`}
+            className={`text-[1.375rem] md:text-[1.5rem] hover:opacity-70 transition-opacity duration-200 rounded-sm ${focusRing}`}
           >
-            {footer.wordmark}
-            <span className="text-accent">.</span>
-            <span className="sr-only">, home</span>
+            <Wordmark />
           </Link>
 
           <div className="hidden md:flex items-center gap-10">
@@ -122,21 +121,6 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-
-            <Link
-              to="/"
-              state={{ scrollTo: 'contact' }}
-              onClick={(e) => goToSection(e, 'contact')}
-              className={`group inline-flex items-center gap-1.5 text-sm font-medium text-white bg-accent hover:bg-accent-dim px-4 py-2 rounded-full transition-colors duration-200 ${focusRing}`}
-            >
-              {ctaLabel}
-              <ArrowUpRight
-                size={14}
-                weight="bold"
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-              />
-            </Link>
           </div>
 
           <button
@@ -148,7 +132,7 @@ export default function Navbar() {
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             className={`md:hidden -mr-3 p-3 rounded-full text-text-primary hover:bg-surface-raised transition-colors duration-200 ${focusRing}`}
           >
-            {menuOpen ? <X size={20} weight="bold" /> : <List size={20} weight="bold" />}
+            {menuOpen ? <X size={20} weight="bold" aria-hidden="true" /> : <List size={20} weight="bold" aria-hidden="true" />}
           </button>
         </nav>
 
@@ -172,20 +156,6 @@ export default function Navbar() {
                     )}
                   </li>
                 ))}
-                <li className="mt-3 pt-4 border-t border-subtle">
-                  <Link
-                    to="/"
-                    state={{ scrollTo: 'contact' }}
-                    onClick={(e) => {
-                      closeMenu()
-                      goToSection(e, 'contact')
-                    }}
-                    className={`flex items-center justify-between py-3 font-display font-bold text-2xl tracking-tight text-accent hover:text-accent-dim transition-colors duration-200 rounded-sm ${focusRing}`}
-                  >
-                    {ctaLabel}
-                    <ArrowUpRight size={22} weight="bold" aria-hidden="true" />
-                  </Link>
-                </li>
               </ul>
             </motion.div>
           )}

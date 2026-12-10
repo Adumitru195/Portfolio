@@ -1,7 +1,8 @@
 import { ArrowUpRight } from '@phosphor-icons/react'
 import { Link } from 'react-router-dom'
 import { footer } from '@/data/contact'
-import { useSiteNavigation } from '@/hooks/useSiteNavigation'
+import Wordmark from '@/components/Wordmark'
+import { sectionTo, useSiteNavigation } from '@/hooks/useSiteNavigation'
 import { useSystemReduceMotion, useUserReduceMotion } from '@/hooks/useReducedMotionPreference'
 import { setUserReduceMotion } from '@/lib/motionPreference'
 
@@ -61,17 +62,16 @@ export default function Footer() {
     // Its own stacking layer keeps it above fixed page backdrops (the
     // case-study wave canvas), so its links stay clickable.
     <footer className="relative z-10 px-6 pb-6 pt-6 md:px-10 md:pb-10 md:pt-8">
-      <div className="content-wide rounded-[28px] bg-lavender-soft px-6 pb-6 pt-10 sm:px-10 md:px-14 md:pb-8 md:pt-14 xl:px-16">
+      <div className="content-wide rounded-[20px] bg-lavender-soft px-6 pb-6 pt-10 sm:px-10 md:px-14 md:pb-8 md:pt-14 xl:px-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-12 md:gap-x-10">
           <div className="col-span-2 md:col-span-6">
             <Link
               to="/"
               onClick={(e) => goToSection(e, 'top')}
-              className={`inline-block font-display text-6xl font-black leading-[0.9] tracking-tightest text-text-primary md:text-7xl lg:text-8xl rounded-md ${focusRing}`}
+              aria-label={`${footer.brand}, home`}
+              className={`inline-block rounded-md text-[clamp(2.25rem,1.2rem+4.6vw,5.25rem)] ${focusRing}`}
             >
-              {footer.wordmark}
-              <span className="text-accent">.</span>
-              <span className="sr-only">, home</span>
+              <Wordmark />
             </Link>
             <p className="mt-5 max-w-[26rem] text-base leading-relaxed text-text-secondary md:text-lg">
               {footer.tagline.map((line) => (
@@ -86,8 +86,13 @@ export default function Footer() {
             <p className={columnLabel}>Pages</p>
             <ul className="mt-3 flex flex-col">
               <li>
-                <Link to="/" state={{ scrollTo: 'work' }} onClick={(e) => goToSection(e, 'work')} className={linkClass}>
+                <Link to={sectionTo('work')} state={{ scrollTo: 'work' }} onClick={(e) => goToSection(e, 'work')} className={linkClass}>
                   Work
+                </Link>
+              </li>
+              <li>
+                <Link to={sectionTo('services')} state={{ scrollTo: 'services' }} onClick={(e) => goToSection(e, 'services')} className={linkClass}>
+                  Services
                 </Link>
               </li>
               <li>
@@ -96,7 +101,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/" state={{ scrollTo: 'contact' }} onClick={(e) => goToSection(e, 'contact')} className={linkClass}>
+                <Link to={sectionTo('contact')} state={{ scrollTo: 'contact' }} onClick={(e) => goToSection(e, 'contact')} className={linkClass}>
                   Contact
                 </Link>
               </li>

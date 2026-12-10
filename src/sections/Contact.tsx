@@ -65,7 +65,7 @@ export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="px-6 pb-10 pt-4 md:px-10 md:pb-12">
       <div className="content-wide">
-        <div className="grid grid-cols-1 overflow-hidden rounded-[28px] border border-desk-line bg-surface shadow-[0_1px_2px_rgba(46,43,110,0.04),0_30px_60px_-40px_rgba(46,43,110,0.25)] lg:grid-cols-12">
+        <div className="grid grid-cols-1 overflow-hidden rounded-[28px] border border-desk-line bg-surface shadow-[0_1px_2px_rgba(40,36,28,0.04),0_30px_60px_-40px_rgba(40,36,28,0.25)] lg:grid-cols-12">
           <motion.div
             variants={staggerContainer}
             {...reveal}
@@ -79,10 +79,10 @@ export default function Contact() {
             <motion.h2
               variants={fadeUp}
               id="contact-heading"
-              className="mt-6 font-display text-[clamp(1.875rem,1rem+3.6vw,4.5rem)] font-black leading-[1.02] tracking-[-0.03em] text-text-primary"
+              className="mt-6 font-display text-[clamp(1.875rem,1rem+3.6vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-text-primary"
             >
               <span className="block">{contact.headline}</span>
-              <span className="block text-gradient">{contact.headlineAccent}</span>
+              <span className="block text-cobalt">{contact.headlineAccent}</span>
             </motion.h2>
 
             <motion.p variants={fadeUp} className="mt-7 max-w-[34rem] text-pretty text-base leading-relaxed text-text-secondary md:text-lg">

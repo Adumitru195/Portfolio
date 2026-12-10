@@ -10,11 +10,15 @@ import { backwaterRelease } from '@/data/backwater-release'
 const base = import.meta.env.BASE_URL
 
 export const workSection = {
-  label: 'Selected work',
-  heading: ['Ideas, designed', 'into reality.'],
+  label: 'Work',
+  heading: 'Selected work',
   intro:
-    'A selection of independent products, design concepts, and research projects that reflect how I approach problems, explore ideas, and build digital experiences.',
+    'A released product and three independent concepts, followed by three further project studies. Each is labelled for what it is.',
+  gridLabel: 'Selected projects',
 }
+
+/** The two-by-two grid, in reading order. Titles, covers and routes come from projects.ts. */
+export const selectedWork = ['backwater-journal', 'bayvelto', 'afterglow-cinema', 'wovenward']
 
 export const featuredProject = {
   id: 'backwater-journal',
@@ -51,7 +55,8 @@ export const featuredProject = {
 
 export const moreWork = {
   label: 'More projects',
-  intro: 'A closer look at website concepts, UX research, and visual design explorations, including the decisions behind each project.',
+  intro: 'A rental discovery concept, an academic museum experience and two editorial typography studies.',
+  gridLabel: 'More project studies',
   /** Display order of the folder gallery. Backwater Journal is featured above it. */
-  order: ['bayvelto', 'porchlight', 'afterglow-cinema', 'wovenward', 'aic-museum-experience', 'typography-systems'],
+  order: ['porchlight', 'aic-museum-experience', 'typography-systems'],
 }
