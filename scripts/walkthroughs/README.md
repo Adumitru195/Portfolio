@@ -86,7 +86,7 @@ If the poster shows something new, update its `alt` text in the data file.
 
 ## Where final media belongs
 
-`public/projects/<project>/walkthrough.mp4` and `walkthrough-poster.webp`, referenced from the data files as `/Portfolio/projects/<project>/…` (the GitHub Pages base path). Keep the filenames stable so links and caches don't break. Don't edit or delete other assets in those folders.
+`public/projects/<project>/walkthrough.mp4` and `walkthrough-poster.webp`, referenced from the data files using Vite's base URL (`/projects/<project>/…` in the custom-domain build). Keep the filenames stable so links and caches don't break. Don't edit or delete other assets in those folders.
 
 ## Player checks
 

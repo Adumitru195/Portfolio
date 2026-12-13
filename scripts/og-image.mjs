@@ -13,7 +13,7 @@
 import { resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
-const base = process.argv[2] ?? 'http://localhost:4173/Portfolio/'
+const base = process.argv[2] ?? 'http://localhost:4173/'
 
 let chromium
 try {

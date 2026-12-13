@@ -1,6 +1,6 @@
 import type { PorchShot, PorchlightCaseStudy } from '@/types/porchlight'
 
-const base = '/Portfolio/projects/porchlight'
+const base = import.meta.env.BASE_URL + 'projects/porchlight'
 const arcadian = `${base}/arcadian`
 const capture = `${base}/case-study`
 

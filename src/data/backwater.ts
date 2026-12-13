@@ -1,7 +1,7 @@
 import type { PresentationImage } from '@/types/presentation'
 import { backwaterRelease } from '@/data/backwater-release'
 
-const base = '/Portfolio/projects/backwater-journal'
+const base = import.meta.env.BASE_URL + 'projects/backwater-journal'
 
 // The six product-tour screens are byte-identical to the website's assets
 // (backwaterjournal-site: images/app/). Each already includes its phone frame.

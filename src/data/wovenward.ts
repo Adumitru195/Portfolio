@@ -1,6 +1,6 @@
 import type { WoveFigure, WovenwardCaseStudy } from '@/types/wovenward'
 
-const base = '/Portfolio/projects/wovenward'
+const base = import.meta.env.BASE_URL + 'projects/wovenward'
 const shots = `${base}/case-study`
 
 // Evidence behind this page (checked November 23, 2026):

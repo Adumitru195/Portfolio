@@ -12,7 +12,7 @@ import type {
 } from '@/types/aic'
 import { wireframes } from '@/data/aic-wireframes'
 
-const base = '/Portfolio/projects/aic-museum-experience'
+const base = import.meta.env.BASE_URL + 'projects/aic-museum-experience'
 
 // Evidence: the team's 24-slide research presentation (UXD 260)
 // and the 26-screen Figma export, both kept privately in

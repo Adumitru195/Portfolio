@@ -5,7 +5,7 @@ Browser regression checks for the homepage, Selected Work grid, case-study route
 ## Setup
 1. Install `playwright@1.48.2` and `pngjs` in a folder outside this repository (for example `npm i playwright@1.48.2 pngjs` in a scratch directory). The browser is Microsoft Edge (`channel: 'msedge'`); set `PW_CHANNEL` to use another installed channel.
 2. Point `PW_MODULES` at the folder that contains that `node_modules`, for example `PW_MODULES=/path/to/scratch` (bash) or `$env:PW_MODULES='C:\path\to\scratch'` (PowerShell). Without it, `lib.mjs` looks beside this folder and then in its parent folders.
-3. Build and serve the production output: `npm run build`, then `npm run preview -- --port 4199`. The scripts expect `http://localhost:4199/Portfolio/` (override with `BASE_URL`). They do not start or stop servers.
+3. Build and serve the production output: `npm run build`, then `npm run preview -- --port 4199`. The scripts expect `http://localhost:4199/` (override with `BASE_URL`). They do not start or stop servers.
 
 ## Run
 ```

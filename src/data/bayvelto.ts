@@ -1,6 +1,6 @@
 import type { BayCaseStudy, BayFigure } from '@/types/bayvelto'
 
-const base = '/Portfolio/projects/bayvelto'
+const base = import.meta.env.BASE_URL + 'projects/bayvelto'
 
 // Every interface image is a 2x capture of the working V1.1 prototype
 // (UX Projects/Bayvelto/04 - UI Screenshots/V1.1 captures 2026-12-08), only

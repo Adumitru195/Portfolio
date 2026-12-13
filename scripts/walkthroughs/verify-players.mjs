@@ -1,5 +1,5 @@
 // Checks every case-study video player in Chromium and WebKit against the
-// running portfolio dev server (PORTFOLIO_URL, default http://localhost:5200/Portfolio/).
+// running portfolio dev server (PORTFOLIO_URL, default http://localhost:5200/).
 //
 //   node scripts/walkthroughs/verify-players.mjs [chromium|webkit]
 //
@@ -212,7 +212,7 @@ async function loadError(engine, browser, { id, label }) {
   await page.evaluate(() => {
     const v = document.querySelector('figure video')
     v.querySelectorAll('source').forEach((s, i) => {
-      s.src = `/Portfolio/projects/missing-${i}.mp4`
+      s.src = `/projects/missing-${i}.mp4`
     })
     v.load()
   })

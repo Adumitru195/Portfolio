@@ -1,6 +1,6 @@
 import type { PrintPage, TypographySystemsPresentation, ViewerItem } from '@/types/typography'
 
-const base = '/Portfolio/projects/typography-systems'
+const base = import.meta.env.BASE_URL + 'projects/typography-systems'
 
 // Rendered by scripts/typography-systems-assets.py from the original PDFs, which
 // are kept privately outside the repository. Only artwork without member

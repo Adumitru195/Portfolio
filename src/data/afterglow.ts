@@ -1,6 +1,6 @@
 import type { AfterglowCaseStudy, GlowShot } from '@/types/afterglow'
 
-const base = '/Portfolio/projects/afterglow-cinema'
+const base = import.meta.env.BASE_URL + 'projects/afterglow-cinema'
 const shots = `${base}/case-study`
 
 // Evidence behind this page (checked November 23, 2026):

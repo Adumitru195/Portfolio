@@ -26,7 +26,7 @@ export const workFolders: Record<string, WorkFolder> = {
     summary: 'A released iOS fishing app for catch logging, map discovery, community, and gear trading.',
     tint: 'sage',
     cover: {
-      src: '/Portfolio/projects/backwater-journal/backwater-folder-cover.jpg',
+      src: import.meta.env.BASE_URL + 'projects/backwater-journal/backwater-folder-cover.jpg',
       alt: 'Backwater Journal title beside the current Dock screen, showing fishing conditions, and the Explore map screen.',
     },
   },
@@ -42,7 +42,7 @@ export const workFolders: Record<string, WorkFolder> = {
     summary: 'An academic museum companion concept shaped by twelve visitor interviews and journey mapping.',
     tint: 'stone',
     cover: {
-      src: '/Portfolio/projects/aic-museum-experience/aic-folder-cover.jpg',
+      src: import.meta.env.BASE_URL + 'projects/aic-museum-experience/aic-folder-cover.jpg',
       alt: 'AIC Museum Experience title beside Georges Seurat’s A Sunday on La Grande Jatte, a public-domain painting from the Art Institute of Chicago, hung in a pale arch.',
     },
   },

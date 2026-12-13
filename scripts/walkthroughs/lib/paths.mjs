@@ -15,5 +15,5 @@ export const mediaDir = (project) => resolve(ROOT, 'public', 'projects', project
 export const URLS = {
   porchlight: process.env.PORCHLIGHT_URL ?? 'http://localhost:5181',
   wovenward: process.env.WOVENWARD_URL ?? 'http://localhost:5190',
-  portfolio: process.env.PORTFOLIO_URL ?? 'http://localhost:5200/Portfolio/',
+  portfolio: process.env.PORTFOLIO_URL ?? 'http://localhost:5200/',
 }

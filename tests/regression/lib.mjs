@@ -26,7 +26,7 @@ function requireFromRoots(name) {
 
 export const { chromium } = requireFromRoots('playwright')
 export const pngjs = requireFromRoots('pngjs')
-export const BASE = process.env.BASE_URL ?? 'http://localhost:4199/Portfolio/'
+export const BASE = process.env.BASE_URL ?? 'http://localhost:4199/'
 
 export function launch() {
   return chromium.launch({ channel: process.env.PW_CHANNEL ?? 'msedge', args: ['--use-gl=angle', '--enable-unsafe-swiftshader'] })
