@@ -4,9 +4,13 @@ This file defines conventions, context, and rules for AI agents (Claude Code, Cu
 
 ## Project Overview
 
-Andrew Dumitru's UX/product design portfolio, branded **Anatomy of Design** (wordmark `anatomy.of.design`; the independent practice of one designer, never imply a team) — a TypeScript React (Vite) single-page application deployed to GitHub Pages at `https://adumitru195.github.io/Portfolio/`.
+Andrew Dumitru's UX/product design portfolio, branded **Anatomy of Design** (wordmark `anatomy.of.design`; the independent practice of one designer, never imply a team) — a TypeScript React (Vite) single-page application deployed to GitHub Pages at `https://anatomyofdesign.studio/`. Official email: `AndrewDumitru@outlook.com`; do not introduce another address or purchase email hosting without Andrew's authorization.
 
-## Rebrand: Anatomy of Design (branch `feat/anatomy-of-design-rebrand`, not yet approved or merged)
+## Shared session protocol
+
+Read this file and the local `docs/handoff/` documents when available. Inspect Git status and identify the production and development branches before changes. Preserve existing work and follow approved decisions; do not repeat completed work. After substantial tasks, update the local handoff with actual tests, unresolved issues and next steps. Obtain Andrew's explicit approval before committing, pushing or deploying.
+
+## Anatomy of Design (production)
 
 The rebrand supersedes the indigo/lavender rules below where they conflict:
 
@@ -76,7 +80,7 @@ This project follows the [taste-skill](https://github.com/Leonxlnx/taste-skill) 
 
 ## Creative Direction: Tactile Digital Workspace
 
-The homepage is being redesigned under this direction: the minimal editorial base (Cabinet Grotesk, Geist, off-white, dark type, one indigo accent) plus composed, interactive depth that shows the real work of a product designer.
+The approved homepage uses a minimal editorial base (Cabinet Grotesk, Geist, off-white, dark type, one cobalt accent) plus composed, interactive depth that shows the real work of a product designer. The creative redesign is complete; do not reopen it without Andrew's request.
 
 - **Do:** layered interfaces, subtle depth, soft tinted shadows, restrained colour, deliberate composition, real project screenshots and real design tokens.
 - **Don't:** heavy gradients, glassmorphism, glows, generic SaaS/agency patterns, random abstract 3D, floating software logos, perpetual floating/spinning, over-rounded cards everywhere, invented interfaces or claims.
@@ -109,7 +113,7 @@ Services illustrations are deliberately CSS 3D, not WebGL: `src/components/servi
 
 ### Homepage structure (current)
 
-`src/App.tsx` renders the homepage eagerly: Hero → Work (horizontal carousel of four + "More projects" list) → Services → AboutPreview → Contact, with Navbar and Footer. The About page and the case-study route are `React.lazy` routes, so the homepage doesn't download them.
+`src/App.tsx` renders the homepage eagerly: Hero → Work (four featured showcases plus three secondary showcases, arranged 2–2–3 on desktop) → Services → AboutPreview → Contact, with Navbar and Footer. The About page and the case-study route are `React.lazy` routes, so the homepage doesn't download them.
 
 - Copy lives in `src/data/`: `hero.ts`, `services.ts`, `work.ts`, `work-folders.ts`, `about.ts` (`aboutPreview`), `contact.ts`.
 - **Backwater Journal screenshots:** the product-tour screens in `public/projects/backwater-journal/` are byte-identical to the website's `images/app/`. All except Explore are the pre-1.0 captures from July 2026 (the New Catch form shows Jul 6); Explore was recaptured after 1.1.0. No 1.2.0 screenshots exist yet: never caption these as showing the latest release.
@@ -151,9 +155,12 @@ src/
 
 ## GitHub Pages
 
-- Base URL: `/Portfolio/`
-- Deploy command: `npm run deploy`
+- Production: `https://anatomyofdesign.studio/` (GoDaddy DNS, GitHub Pages repository `Adumitru195/Portfolio`; custom domain launched December 12, 2026). The old `https://adumitru195.github.io/Portfolio/` is a compatibility URL.
+- Vite base: `/`. Preserve `HashRouter` and existing `#/project/<id>` links unless Andrew approves a routing change.
+- Deploy command: `npm run deploy` (runs the production build, then `gh-pages -d dist`); deploy only with Andrew's explicit approval.
 - Build output: `dist/`
+- `public/CNAME` must contain `anatomyofdesign.studio` and be present in `dist/CNAME` on every branch-based deployment.
+- GitHub Pages custom domain is configured on the Portfolio repository, with Enforce HTTPS enabled. Do not change DNS or Pages settings without authorization.
 - The `gh-pages` branch is auto-managed — never edit it manually.
 
 ## Content Updates
@@ -197,18 +204,18 @@ Project thumbnails are copied to `public/projects/` and referenced in `src/data/
 
 ### Individual case-study SEO (hash routing) — not yet scheduled
 
-**Current limitation.** The site uses `HashRouter`, so every page is a fragment of one document: `/Portfolio/#/about`, `/Portfolio/#/project/backwater-journal`, and so on. Search engines ignore the part after `#`, which means:
+**Current limitation.** The site uses `HashRouter`, so every page is a fragment of one document: `/#/about`, `/#/project/backwater-journal`, and so on. Search engines ignore the part after `#`, which means:
 
-- Only the homepage URL (`https://adumitru195.github.io/Portfolio/`) is indexable. The About page and the seven case studies cannot rank or appear as separate search results.
+- Only the homepage URL (`https://anatomyofdesign.studio/`) is indexable. The About page and the seven case studies cannot rank or appear as separate search results.
 - Every route shares the same `<title>`, meta description and Open Graph tags from `index.html` when crawled or shared. Titles set by pages at runtime (`document.title`) aren't seen by most crawlers or link-preview bots, so a shared case-study link previews as the homepage.
-- A sitemap can't usefully list the case studies, and `robots.txt` would have to live in the root `adumitru195.github.io` repository, not this one.
+- A sitemap cannot usefully list the hash-based case studies as separate indexable pages.
 
 **Why it's hash routing today.** GitHub Pages serves static files with no server-side rewrites, and hash routes always load `index.html`, so deep links and refreshes never 404.
 
 **Possible approaches (each needs a deliberate decision; don't change routing without one):**
 
-1. **Pre-rendered static pages.** Switch to `BrowserRouter` with `basename="/Portfolio"` and generate a real HTML file per route at build time (for example with a Vite prerender/SSG step), each with its own title, description, canonical URL and Open Graph image. Add a `404.html` fallback for anything not pre-rendered.
-2. **Lightweight share pages.** Keep the hash routes, and add static HTML stubs (e.g. `/Portfolio/work/backwater-journal/`) that carry the correct metadata for search engines and link previews, then forward visitors to the matching hash route.
+1. **Pre-rendered static pages.** Switch to `BrowserRouter` at the domain root and generate a real HTML file per route at build time (for example with a Vite prerender/SSG step), each with its own title, description, canonical URL and Open Graph image. Add a `404.html` fallback for anything not pre-rendered.
+2. **Lightweight share pages.** Keep the hash routes, and add static HTML stubs (e.g. `/work/backwater-journal/`) that carry the correct metadata for search engines and link previews, then forward visitors to the matching hash route.
 3. **Hosting with rewrites.** Move to a host that supports history-API fallbacks, then use `BrowserRouter` with per-route metadata.
 
 Status (8 Dec 2026): still unchanged, and deliberately left so when Bayvelto was added. Like the other case studies, a shared `#/project/bayvelto` link previews with the homepage title, description and `og-image.png`. Treat this as one portfolio-wide future improvement, not a per-project fix.
@@ -235,7 +242,7 @@ Browser regression checks live in `tests/regression/` (Playwright, run with `nod
 ## Debugging
 
 **Common issues:**
-- **Blank page after deploy**: Check that base URL in `vite.config.ts` is set to `/Portfolio/`
+- **Blank page after deploy**: Check that base URL in `vite.config.ts` is set to `/` and `dist/CNAME` contains the custom domain.
 - **Missing images**: Ensure project thumbnails are in `public/projects/`, not `src/`
 - **TypeScript errors**: Run `npm run build` to see full error details
 - **Font not loading**: Cabinet Grotesk (Fontshare) and Geist (Google Fonts) are linked from `index.html`, not imported in CSS

@@ -11,3 +11,9 @@ scripts/walkthroughs/.output/
 
 # Local review captures, archived videos and internal handoff notes (kept on disk, not published)
 docs/rebrand-review/
+# Private local handoffs (do not publish)
+docs/handoff/
+docs/custom-domain-plan.md
+docs/custom-domain-migration-handoff.md
+# Isolated local release worktree; inspect before cleanup
+.release-custom-domain/
